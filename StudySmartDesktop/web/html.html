@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySmart Adaptivo</title>
+    <link rel="stylesheet" href="css1.css">
+</head>
+<body>
+    <div id="loginScreen" class="login-screen active">
+        <div class="login-container">
+            <div class="login-header">
+                <div class="login-logo">
+                </div>
+            </div>
+            <div class="login-forms">
+                <!-- Formulario de Login -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>Iniciar Sesión</h2>
+                    <div class="input-group">
+                        <label for="loginUsername">Usuario</label>
+                        <div class="input-with-icon">
+                            <div class="input-icon user-icon"></div>
+                            <input type="text" id="loginUsername" >
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Contraseña</label>
+                        <div class="input-with-icon">
+                            <div class="input-icon password-icon"></div>
+                            <input type="password" id="loginPassword" >
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Recordar contraseña
+                        </label>
+                    </div>
+                    <button type="submit" class="auth-button">
+                        🚀 Iniciar Sesión
+                    </button>
+                    <p class="auth-switch">
+                        ¿No tienes cuenta? 
+                        <a href="#" id="showRegister">Crear cuenta</a>
+                    </p>
+                </form>
+                <!-- Formulario de Registro -->
+                <form id="registerForm" class="auth-form">
+                    <h2>Crear Cuenta</h2>
+                    <div class="input-group">
+                        <label for="registerUsername">Usuario</label>
+                        <div class="input-with-icon">
+                            <div class="input-icon user-icon"></div>
+                            <input type="text" id="registerUsername">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerEmail">Email</label>
+                        <div class="input-with-icon">
+                            <div class="input-icon email-icon"></div>
+                            <input type="email" id="registerEmail" >
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerPassword">Contraseña</label>
+                        <div class="input-with-icon">
+                            <div class="input-icon password-icon"></div>
+                            <input type="password" id="registerPassword" >
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="acceptTerms" required>
+                            <span class="checkmark"></span>
+                            Acepto los términos y condiciones
+                        </label>
+                    </div>
+                    <button type="submit" class="auth-button">
+                        🎉 Crear Cuenta
+                    </button>
+                    <p class="auth-switch">
+                        ¿Ya tienes cuenta? 
+                        <a href="#" id="showLogin">Iniciar sesión</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- APLICACIÓN PRINCIPAL -->
+    <div id="appContainer" class="app-container" style="display: none;">
+        <!-- Header con Menú de Usuario -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🧠⚡</span>
+                    <h1>StudySmart <span class="highlight">Adaptivo</span></h1>
+                </div>
+                <nav class="nav-menu">
+                    <button class="nav-btn active" data-section="inicio">Inicio</button>
+                    <button class="nav-btn" data-section="cursos">Mis Cursos</button>
+                    <button class="nav-btn" data-section="progreso">Mi Progreso</button>
+                </nav>
+                <!-- MENÚ DE USUARIO -->
+                <div class="user-menu-container">
+                    <button class="user-avatar" id="userMenuButton">
+                        <span id="userInitial">U</span>
+                        <span class="notification-badge" id="notificationBadge">0</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="user-info">
+                            <span id="userDisplayName">Usuario</span>
+                            <span id="userEmail">usuario@email.com</span>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" data-action="notifications">
+                            🔔 Notificaciones <span class="notification-badge-mini" id="dropdownNotificationBadge">0</span>
+                        </button>
+                        <div class="dropdown-divider"></div>
+                        <button class="dropdown-item" data-action="logout">
+                            🚪 Cerrar Sesión
+                        </button>
+                        <button class="dropdown-item danger" data-action="deleteAccount">
+                            🗑️ Eliminar Cuenta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sección Inicio -->
+            <section id="inicio" class="content-section active">
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <h2 class="hero-title">¡Bienvenido, <span id="welcomeUserName" class="gradient-text">Estudiante</span>!</h2>
+                        <p class="hero-description">
+                            Continúa tu viaje de aprendizaje en programación. 
+                            Tu progreso se adapta a tu ritmo.
+                        </p>
+                        <button class="cta-button" onclick="cambiarSeccion('cursos')">
+                            🚀 Continuar Aprendiendo
+                        </button>
+                    </div>
+                    <div class="hero-visual">
+                        <div class="floating-card card-1">
+                            <div class="card-header">
+                                <span class="card-badge">Tu Progreso</span>
+                                <div class="stars">⭐☆☆☆☆</div>
+                            </div>
+                            <div class="card-content">
+                                <p>¡Comienza tu primer curso hoy!</p>
+                                <div class="progress-mini">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 0%"></div>
+                                    </div>
+                                    <span>0% completado</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- SECCIÓN CURSOS -->
+            <section id="cursos" class="content-section">
+                <div class="section-header">
+                    <h2>Mis Cursos de Programación</h2>
+                    <p>Selecciona un curso para comenzar tu aprendizaje</p>
+                </div>
+                <div class="cursos-grid" id="cursosGrid">
+                    <!-- Los cursos se cargarán dinámicamente -->
+                </div>
+            </section>
+            <!-- Sección Progreso -->
+            <section id="progreso" class="content-section">
+                <div class="section-header">
+                    <h2>Mi Progreso de Aprendizaje</h2>
+                    <p>Sigue tu evolución en el mundo de la programación</p>
+                </div>
+                <div class="progress-dashboard">
+                    <div class="progress-stats-grid">
+                        <div class="stat-card-large">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="totalProgress">0%</div>
+                                <div class="stat-label">Progreso General</div>
+                            </div>
+                        </div>
+                        <div class="stat-card-large">
+                            <div class="stat-icon">⏱️</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="timeStudied">0h 0m</div>
+                                <div class="stat-label">Tiempo Estudiado</div>
+                            </div>
+                        </div>
+                        <div class="stat-card-large">
+                            <div class="stat-icon">🎯</div>
+                            <div class="stat-info">
+                                <div class="stat-value" id="conceptsMastered">0</div>
+                                <div class="stat-label">Conceptos Dominados</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Sección de logros y próximos pasos -->
+                    <div class="progress-details-grid">
+                        <div class="progress-detail-card">
+                            <h3>📈 Tu Evolución</h3>
+                            <div class="progress-evolution">
+                                <div class="evolution-item">
+                                    <span class="evolution-label">Cursos Iniciados</span>
+                                    <span class="evolution-value" id="statCursos">0</span>
+                                </div>
+                                <div class="evolution-item">
+                                    <span class="evolution-label">Días de Aprendizaje</span>
+                                    <span class="evolution-value" id="statDias">0</span>
+                                </div>
+                                <div class="evolution-item">
+                                    <span class="evolution-label">Lecciones Completadas</span>
+                                    <span class="evolution-value" id="statLecciones">0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="progress-detail-card">
+                            <h3>🎯 Próximos Pasos</h3>
+                            <div class="next-steps">
+                                <div class="step-item">
+                                    <span class="step-icon">🚀</span>
+                                    <span class="step-text">Completa tu primer curso</span>
+                                </div>
+                                <div class="step-item">
+                                    <span class="step-icon">⭐</span>
+                                    <span class="step-text">Practica con ejercicios</span>
+                                </div>
+                                <div class="step-item">
+                                    <span class="step-icon">📚</span>
+                                    <span class="step-text">Revisa conceptos clave</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <!-- Modal de Curso  -->
+    <div id="cursoModal" class="modal fullscreen-modal">
+        <div class="modal-content fullscreen-content">
+            <div class="modal-header">
+                <h2 id="modalCursoTitulo">Curso</h2>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body fullscreen-body">
+                <div id="modalCursoContenido">
+                    <!-- Contenido del curso -->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Modal de Notificaciones -->
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔔 Notificaciones</h2>
+                <div class="notifications-actions">
+                    <button class="btn-clear-all" id="clearAllNotifications"> Borrar Todo</button>
+                    <button class="modal-close" id="closeNotificationsModal">&times;</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div id="notificationsList">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="user-manager.js"></script>
+    <script src="cursos.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
